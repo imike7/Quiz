@@ -1,0 +1,33 @@
+.icon {
+  --tablet-above-img-width: 40px;
+  --mobile-img-width: 24px;
+
+  transition: color var(--transition-duration);
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-primary-200);
+    }
+  }
+
+  &:focus-visible {
+    color: var(--color-primary-200);
+    outline: none;
+  }
+
+  @media (width <= 768px) {
+    width: clamp(
+      var(--mobile-img-width),
+      var(--mobile-img-width) + (var(--tablet-above-img-width) - var(--mobile-img-width)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-img-width)
+    );
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 100%;
+  color: var(--color-Bg);
+}

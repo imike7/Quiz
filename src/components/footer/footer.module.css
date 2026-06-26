@@ -1,0 +1,30 @@
+.footer {
+  --tablet-above-font: 14px;
+  --mobile-font: 10px;
+
+  --tablet-above-line-height: 16px;
+  --mobile-line-height: 12px;
+
+  color: var(--color-Bg);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16px;
+
+  @media (width <= 768px) {
+    font-size: clamp(
+      var(--mobile-font),
+      var(--mobile-font) + (var(--tablet-above-font) - var(--mobile-font)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-font)
+    );
+    line-height: clamp(
+      var(--mobile-line-height),
+      var(--mobile-line-height) + (var(--tablet-above-line-height) - var(--mobile-line-height)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-line-height)
+    );
+  }
+}
+
+.link {
+  color: var(--color-Bg);
+  text-underline-offset: 3px;
+}

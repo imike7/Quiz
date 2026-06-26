@@ -1,0 +1,154 @@
+.button {
+  --tablet-above-button-height: 56px;
+  --mobile-button-height: 42px;
+
+  --tablet-above-font-size: 20px;
+  --mobile-font-size: 14px;
+
+  --tablet-above-line-height: 24px;
+  --mobile-line-height: 18px;
+
+  --tablet-above-border-width: 4px;
+  --mobile-border-width: 2px;
+
+  --tablet-above-padding-block: 12px;
+  --mobile-padding-block: 10px;
+
+  --tablet-above-padding-inline: 12px;
+  --mobile-padding-inline: 7px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: start;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--tablet-above-button-height);
+  border: var(--tablet-above-border-width) solid var(--color-primary-200);
+  border-radius: var(--border-radius);
+  color: var(--color-primary-200);
+  padding-block: var(--tablet-above-padding-block);
+  padding-inline: var(--tablet-above-padding-inline);
+  font-size: 20px;
+  line-height: 24px;
+  counter-increment: item;
+  cursor: pointer;
+  transition-duration: var(--transition-duration);
+  transition-property: color, border-color, background-color;
+  outline: none;
+
+
+  &:has(input:disabled) {
+    cursor: default;
+  }
+
+  &:before {
+    content: counter(item) '';
+    width: 18px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+
+  :has(:focus-visible) {
+    background-color: var(--color-secondary-200);
+    border-color: var(--color-secondary-200);
+    color: var(--color-Bg);
+  }
+
+  @media (hover: hover) {
+    &:has(input:not(:disabled)):hover {
+      background-color: var(--color-secondary-200);
+      border-color: var(--color-secondary-200);
+      color: var(--color-Bg);
+    }
+  }
+
+  @media (width <= 768px) {
+    gap: 4px;
+    min-height: clamp(
+      var(--mobile-button-height),
+      var(--mobile-button-height) + (var(--tablet-above-button-height) - var(--mobile-button-height)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-button-height)
+    );
+    font-size: clamp(
+      var(--mobile-font-size),
+      var(--mobile-font-size) + (var(--tablet-above-font-size) - var(--mobile-font-size)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-font-size)
+    );
+    line-height: clamp(
+      var(--mobile-line-height),
+      var(--mobile-line-height) + (var(--tablet-above-line-height) - var(--mobile-line-height)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-line-height)
+    );
+    border-width: clamp(
+      var(--mobile-border-width),
+      var(--mobile-border-width) + (var(--tablet-above-border-width) - var(--mobile-border-width)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-border-width)
+    );
+    padding-block: clamp(
+      var(--mobile-padding-block),
+      var(--mobile-padding-block) + (var(--tablet-above-padding-block) - var(--mobile-padding-block)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-padding-block)
+    );
+    padding-inline: clamp(
+      var(--mobile-padding-inline),
+      var(--mobile-padding-inline) + (var(--tablet-above-padding-inline) - var(--mobile-padding-inline)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-padding-inline)
+    );
+  }
+}
+
+.correct,
+.wrong {
+  cursor: default;
+  outline: none;
+}
+
+.selected {
+  background-color: var(--color-secondary-200);
+  border-color: var(--color-secondary-200);
+  color: var(--color-Bg);
+  outline: none;
+}
+
+.correct {
+  background-color: var(--color-correct);
+  border: none;
+  color: var(--color-Bg);
+}
+
+.wrong {
+  background-color: var(--color-wrong);
+  border: none;
+  color: var(--color-Bg);
+}
+
+.container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.icon {
+  --tablet-above-icon-size: 24px;
+  --mobile-icon-size: 16px;
+
+  width: var(--tablet-above-icon-size);
+  height: var(--tablet-above-icon-size);
+
+  @media (width <= 768px) {
+    width: clamp(
+      var(--mobile-icon-size),
+      var(--mobile-icon-size) + (var(--tablet-above-icon-size) - var(--mobile-icon-size)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-icon-size)
+    );
+    height: clamp(
+      var(--mobile-icon-size),
+      var(--mobile-icon-size) + (var(--tablet-above-icon-size) - var(--mobile-icon-size)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-icon-size)
+    );
+  }
+}

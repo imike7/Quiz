@@ -1,0 +1,61 @@
+.wrapper {
+  position: relative;
+}
+
+.title {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  align-items: flex-start;
+  align-self: stretch;
+
+  @media (width <= 768px) {
+    gap: 6px;
+  }
+}
+
+.description {
+  text-align: center;
+}
+
+.main {
+  display: grid;
+  place-items: center;
+  gap: var(--spacing-2);
+
+  @media (width <= 768px) {
+    gap: calc(var(--spacing-1) * 1.5);
+  }
+}
+
+.absoluteImageContainer {
+  position: absolute;
+  right: -6.08%;
+  top: -28.03%;
+
+  @media (width = 768px) {
+    top: -30.57%;
+  }
+
+  @media (width < 768px) {
+    top: -31.63%;
+    right: -5.08%;
+  }
+}
+
+.image {
+  --tablet-above-image-width: 135px;
+  --mobile-image-width: 90px;
+
+  @media (width <= 768px) {
+    width: clamp(
+      var(--mobile-image-width),
+      var(--mobile-image-width) + (var(--tablet-above-image-width) - var(--mobile-image-width)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-image-width)
+    );
+  }
+}
+
+form {
+  display: contents;
+}

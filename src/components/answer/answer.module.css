@@ -1,0 +1,22 @@
+.list {
+  width: 100%;
+  display: grid;
+  counter-reset: item;
+
+  --tablet-above-gap: var(--spacing-2);
+  --mobile-gap: var(--spacing-1);
+
+  gap: var(--spacing-2);
+
+  @media (width <= 768px) {
+    gap: clamp(
+      var(--mobile-gap),
+      var(--mobile-gap) + (var(--tablet-above-gap) - var(--mobile-gap)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-gap)
+    );
+  }
+}
+
+.item {
+  display: contents;
+}

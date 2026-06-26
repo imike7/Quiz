@@ -1,0 +1,127 @@
+@import url('./normalize.css');
+@import url('./variables.css');
+@import url('./fonts.css');
+@import url('./utils.css');
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px;
+  @media (width <= 768px) {
+    padding: 24px;
+  }
+  @media (width <= 376px) {
+    padding: 16px;
+  }
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  min-height: 100dvh;
+  min-width: 375px;
+  color: var(--color-primary-200);
+
+  /*Есть вариант реализиции через linear-gradient, но он дает расхождения с макетом (даже если подогнать на десктопе, то на мобилке не будет совпадать*/
+  /*
+  background: linear-gradient(
+    45deg,
+    var(--color-primary-200) 0px,
+    var(--color-primary-200) 41.5%,
+    #fe713f 41.5%,
+    #fe713f 54.1%,
+    var(--color-secondary-200) 54.1%,
+    var(--color-secondary-200) 81.25%,
+    #ffca4a 81.25%
+  ) no-repeat fixed;
+  background-size: 100% 100%;
+  */
+
+  background: url("/assets/background.png") no-repeat center center fixed;
+  background-size: cover;
+
+  --tablet-above-font: 28px;
+  --mobile-font: 18px;
+
+  font-size: var(--tablet-above-font);
+
+  --tablet-above-line-height: 32px;
+  --mobile-line-height: 22px;
+
+  line-height: var(--tablet-above-line-height);
+
+  @media (width <= 768px) {
+    font-size: clamp(
+      var(--mobile-font),
+      var(--mobile-font) + (var(--tablet-above-font) - var(--mobile-font)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-font)
+    );
+    line-height: clamp(
+      var(--mobile-line-height),
+      var(--mobile-line-height) + (var(--tablet-above-line-height) - var(--mobile-line-height)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-line-height)
+    );
+  }
+}
+
+h2, .h2 {
+  font-weight: 700;
+  margin-block: 0;
+
+  --tablet-above-font: 36px;
+  --mobile-font: 24px;
+
+  font-size: var(--tablet-above-font);
+
+  @media (width <= 768px) {
+    font-size: clamp(
+      var(--mobile-font),
+      var(--mobile-font) + (var(--tablet-above-font) - var(--mobile-font)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-font)
+    );
+  }
+
+  --tablet-above-line-height: 44px;
+  --mobile-line-height: 28px;
+
+  line-height: var(--tablet-above-line-height);
+
+  @media (width <= 768px) {
+    line-height: clamp(
+      var(--mobile-line-height),
+      var(--mobile-line-height) + (var(--tablet-above-line-height) - var(--mobile-line-height)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-line-height)
+    );
+  }
+}
+
+svg,
+path,
+circle,
+rect {
+  transition: fill var(--transition-duration);
+}
+
+html,
+body {
+  transition: background-color var(--transition-duration);
+}
+
+section {
+  --tablet-above-gap: 32px;
+  --mobile-gap: 16px;
+
+  display: grid;
+  place-items: center;
+  row-gap: var(--tablet-above-gap);
+
+  @media (width <= 768px) {
+    row-gap: clamp(
+      var(--mobile-gap),
+      var(--mobile-gap) + (var(--tablet-above-gap) - var(--mobile-gap)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-gap)
+    );
+  }
+}
+
+svg {
+  height: auto;
+}

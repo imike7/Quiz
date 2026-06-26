@@ -1,0 +1,101 @@
+.base {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  overflow: hidden;
+  color: currentColor;
+  padding: 0;
+  user-select: none;
+
+  &:disabled {
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.text {
+  display: flex;
+  justify-content: center;
+  font-weight: 700;
+  border-radius: var(--border-radius);
+  background-color: var(--color-secondary-200);
+  color: var(--color-Bg);
+  width: auto;
+  transition: background-color var(--transition-duration);
+
+  --tablet-above-button-width: 270px;
+  --mobile-button-width: 194px;
+
+  min-width: var(--tablet-above-button-width);
+
+  --tablet-above-padding: 24px;
+  --mobile-padding: 16px;
+
+  padding: var(--tablet-above-padding);
+
+  --tablet-above-font: 20px;
+  --mobile-font: 14px;
+
+  font-size: var(--tablet-above-font);
+
+  --tablet-above-line-height: 24px;
+  --mobile-line-height: 18px;
+
+  line-height: var(--tablet-above-line-height);
+
+  @media (width <= 768px) {
+    min-width: clamp(
+      var(--mobile-button-width),
+      var(--mobile-button-width) + (var(--tablet-above-button-width) - var(--mobile-button-width)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-button-width)
+    );
+    padding: clamp(
+      var(--mobile-padding),
+      var(--mobile-padding) + (var(--tablet-above-padding) - var(--mobile-padding)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-padding)
+    );
+    font-size: clamp(
+      var(--mobile-font),
+      var(--mobile-font) + (var(--tablet-above-font) - var(--mobile-font)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-font)
+    );
+    line-height: clamp(
+      var(--mobile-line-height),
+      var(--mobile-line-height) + (var(--tablet-above-line-height) - var(--mobile-line-height)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-line-height)
+    );
+  }
+
+  &:disabled {
+    background-color: var(--color-secondary-100);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.image {
+  display: inline-flex;
+  background-color: transparent;
+  color: currentColor;
+}
+
+.wrapper {
+  display: grid;
+  place-items: center;
+  row-gap: var(--spacing-1);
+}
+
+.description {
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 12px;
+}
+
+.descriptionBold {
+  font-weight: 700;
+}
+
+.disabled {
+  color: var(--color-primary-100);
+  cursor: not-allowed;
+}

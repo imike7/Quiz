@@ -1,0 +1,63 @@
+.input {
+  padding-left: 3px;
+  color: var(--color-primary-200);
+  background-color: transparent;
+  font-weight: 700;
+  line-height: calc(11 / 9);
+  text-align: center;
+  border-radius: var(--border-radius);
+  cursor: default;
+  outline: none;
+  transition: var(--transition-duration);
+  transition-property: border-color, color;
+
+  --tablet-above-input-width: 118px;
+  --mobile-input-width: 88px;
+
+  width: var(--tablet-above-input-width);
+
+  --tablet-above-input-height: 76px;
+  --mobile-input-height: 52px;
+
+  height: var(--tablet-above-input-height);
+
+  --tablet-above-border-width: 4px;
+  --mobile-border-width: 2px;
+
+  border: var(--tablet-above-border-width) solid var(--color-primary-200);
+
+  @media (width <= 768px) {
+    width: clamp(
+      var(--mobile-input-width),
+      var(--mobile-input-width) + (var(--tablet-above-input-width) - var(--mobile-input-width)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-input-width)
+    );
+    height: clamp(
+      var(--mobile-input-height),
+      var(--mobile-input-height) + (var(--tablet-above-input-height) - var(--mobile-input-height)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-input-height)
+    );
+    border-width: clamp(
+      var(--mobile-border-width),
+      var(--mobile-border-width) + (var(--tablet-above-border-width) - var(--mobile-border-width)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-border-width)
+    );
+  }
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  &[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  &:hover,
+  &:focus {
+    color: var(--color-secondary-200);
+    border-color: var(--color-secondary-200);
+  }
+}

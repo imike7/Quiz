@@ -1,0 +1,35 @@
+.logo {
+  --tablet-above-logo-width: 179px;
+  --mobile-logo-width: 146px;
+
+  background-color: transparent;
+  padding: 0;
+  display: inline-flex;
+  color: var(--color-Bg);
+  cursor: pointer;
+  transition: color var(--transition-duration);
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-primary-200);
+    }
+  }
+
+  &:focus-visible {
+    color: var(--color-primary-200);
+    outline: none;
+  }
+
+  @media (width < 768px) {
+    width: clamp(
+      var(--mobile-logo-width),
+      var(--mobile-logo-width) + (var(--tablet-above-logo-width) - var(--mobile-logo-width)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-logo-width)
+    );
+  }
+
+  & svg {
+    height: auto;
+  }
+}
+

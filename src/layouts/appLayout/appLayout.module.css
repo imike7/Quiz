@@ -1,0 +1,20 @@
+.appLayout {
+  --tablet-above-container-width: 590px;
+  --mobile-container-width: 343px;
+
+  width: var(--tablet-above-container-width);
+  display: grid;
+  row-gap: var(--spacing-2);
+
+  @media (width < 768px) {
+    row-gap: var(--spacing-1);
+  }
+
+  @media (width <= 768px) {
+    width: clamp(
+      var(--mobile-container-width),
+      var(--mobile-container-width) + (var(--tablet-above-container-width) - var(--mobile-container-width)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-container-width)
+    );
+  }
+}

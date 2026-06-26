@@ -1,0 +1,63 @@
+.header {
+  width: 100%;
+  display: grid;
+  line-height: calc(32 / 28);
+
+  --tablet-above-gap: var(--spacing-2);
+  --mobile-gap: var(--spacing-1);
+
+  gap: var(--spacing-2);
+
+  @media (width <= 768px) {
+    gap: clamp(
+      var(--mobile-gap),
+      var(--mobile-gap) + (var(--tablet-above-gap) - var(--mobile-gap)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-gap)
+    );
+  }
+
+}
+
+.img {
+  --tablet-above-image-height: 60px;
+  --mobile-image-height: 48px;
+
+  border-radius: var(--border-radius);
+  height: var(--tablet-above-image-height);
+
+  @media (width <= 768px) {
+    height: clamp(
+      var(--mobile-image-height),
+      var(--mobile-image-height) + (var(--tablet-above-image-height) - var(--mobile-image-height)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-image-height)
+    );
+  }
+}
+
+.text {
+  --tablet-above-font-size: 28px;
+  --mobile-font-size: 18px;
+
+  font-size: var(--tablet-above-font-size);
+
+  @media (width <= 768px) {
+    font-size: clamp(
+      var(--mobile-font-size),
+      var(--mobile-font-size) + (var(--tablet-above-font-size) - var(--mobile-font-size)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-font-size)
+    );
+  }
+
+  --tablet-above-line-height: 32px;
+  --mobile-line-height: 22px;
+
+  line-height: var(--tablet-above-line-height);
+
+  @media (width <= 768px) {
+    line-height: clamp(
+      var(--mobile-line-height),
+      var(--mobile-line-height) + (var(--tablet-above-line-height) - var(--mobile-line-height)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-line-height)
+    );
+  }
+}

@@ -1,0 +1,75 @@
+.results {
+  display: grid;
+  place-items: center;
+
+  --tablet-above-padding-top: 228px;
+  --mobile-padding-top: 178px;
+
+  padding-top: var(--tablet-above-padding-top);
+
+  @media (width <= 768px) {
+    padding-top: clamp(
+      var(--mobile-padding-top),
+      var(--mobile-padding-top) + (var(--tablet-above-padding-top) - var(--mobile-padding-top)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-padding-top)
+    );
+  }
+}
+
+.main {
+  display: grid;
+  place-items: center;
+  text-align: center;
+
+  --tablet-above-gap: var(--spacing-2);
+  --mobile-gap: var(--spacing-1);
+
+  gap: var(--tablet-above-gap);
+
+  @media (width <= 768px) {
+    gap: clamp(
+      var(--mobile-gap),
+      var(--mobile-gap) + (var(--tablet-above-gap) - var(--mobile-gap)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-gap)
+    );
+  }
+}
+
+.correct,
+.wrong {
+  font-weight: 700;
+}
+
+.correct {
+  color: var(--color-correct);
+}
+
+.wrong {
+  color: var(--color-wrong);
+}
+
+.absoluteImageContainer {
+  position: absolute;
+  top: 3.57%;
+
+  @media (width = 768px)  {
+    top: 4%;
+  }
+
+  @media (width < 768px)  {
+    top: 1.57%;
+  }
+}
+
+.image {
+  --tablet-above-image-width: 196px;
+  --mobile-image-width: 162px;
+
+  @media (width <= 768px) {
+    width: clamp(
+      var(--mobile-image-width),
+      var(--mobile-image-width) + (var(--tablet-above-image-width) - var(--mobile-image-width)) * ((100vw - var(--mobile-width)) / (var(--tablet-width) - var(--mobile-width))),
+      var(--tablet-above-image-width)
+    );
+  }
+}
